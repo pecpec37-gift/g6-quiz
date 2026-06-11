@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 小学6年生の楽習クイズ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Shippori+Mincho:wght@600;800&family=Noto+Sans+JP:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script src="https://pecpec37-gift.github.io/portal/stamp.js"></script>
+<style>
+:root{
+  --bg:#fdf5e8;--bg2:#fffdf8;--surface:#ffffff;--surface2:#fff6e3;
+  --border:rgba(140,100,40,0.16);
+  --red:#f43f5e;--red2:#f5576c;--red3:#fb7185;
+  --gold:#f59e0b;--gold2:#f59e0b;--gold3:#d97706;
+  --crimson:#fb7185;
+  --green:#16a34a;--blue:#2563eb;--teal:#0d9488;
+  --text:#332f29;--text2:#6b655c;--text3:#a39b8d;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;background:var(--bg);}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;width:100%;max-width:100%;position:relative;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 12% 8%,rgba(37,99,235,0.07) 0%,transparent 52%),radial-gradient(ellipse at 88% 92%,rgba(244,63,94,0.07) 0%,transparent 52%);pointer-events:none;z-index:0;}
+.screen{display:none;position:relative;z-index:1;}.screen.active{display:block;}
+#screen-top{min-height:100vh;}
+.top-hero{background:linear-gradient(160deg,#fff7e8 0%,#ffe7c2 48%,#ffd8e2 100%);padding:52px 24px 44px;text-align:center;border-bottom:3px solid rgba(245,158,11,0.25);position:relative;overflow:hidden;}
+.top-hero::before{content:'?';position:absolute;right:-4px;bottom:-46px;font-family:'Zen Maru Gothic',sans-serif;font-size:240px;font-weight:900;opacity:0.08;pointer-events:none;color:var(--red2);}
+.top-hero::after{content:'★';position:absolute;left:6px;top:6px;font-size:130px;font-weight:900;opacity:0.10;pointer-events:none;color:var(--gold);}
+.top-eyebrow{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.22em;color:var(--red2);text-transform:uppercase;margin-bottom:12px;}
+.top-title{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:clamp(26px,6.4vw,50px);line-height:1.18;color:var(--text);margin-bottom:8px;letter-spacing:0.02em;}
+.top-title span{color:var(--red2);}
+.top-sub{font-size:13px;color:var(--text2);letter-spacing:0.04em;margin-bottom:26px;}
+.top-rule{display:inline-block;background:rgba(255,255,255,0.7);border:2px solid rgba(245,158,11,0.3);border-radius:14px;padding:16px 22px;text-align:left;font-size:12.5px;line-height:2;color:var(--text2);box-shadow:0 6px 20px rgba(180,120,40,0.10);}
+.top-rule strong{color:var(--red2);}
+.genres-wrap{max-width:920px;margin:0 auto;padding:32px 20px 20px;}
+.genres-label{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.04em;color:var(--text2);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.genres-label::after{content:'';flex:1;height:2px;background:var(--border);border-radius:2px;}
+.genres-hint{font-size:13px;font-weight:700;color:var(--red2);background:rgba(245,87,108,0.08);border:2px solid rgba(245,87,108,0.22);border-radius:12px;padding:10px 14px;margin-bottom:20px;text-align:center;letter-spacing:0.02em;}
+.genres-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:24px;}
+.genre-card{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:22px 18px;cursor:pointer;transition:transform 0.12s,box-shadow 0.12s,border-color 0.12s;position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(160,120,50,0.08);}
+.genre-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,158,11,0.07),transparent);opacity:0;transition:opacity 0.15s;}
+.genre-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(160,120,50,0.20);border-color:rgba(245,158,11,0.55);}
+.genre-card:hover::before{opacity:1;}
+.genre-accent{position:absolute;top:0;left:0;right:0;height:6px;border-radius:18px 18px 0 0;}
+.genre-icon{font-size:34px;line-height:1;margin-bottom:10px;display:block;}
+.genre-name{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:18px;margin-bottom:5px;color:var(--text);}
+.genre-desc{font-size:11.5px;color:var(--text2);margin-bottom:6px;line-height:1.6;}
+.genre-count{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:0.08em;}
+.genre-start{position:absolute;top:14px;right:14px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:10px;letter-spacing:0.06em;color:var(--red2);opacity:0;transition:opacity 0.15s;}
+.genre-card:hover .genre-start{opacity:1;}
+.ranking-btn-wrap{text-align:center;padding:8px 0 36px;}
+.ranking-btn{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.04em;padding:12px 26px;background:#fff;border:2px solid var(--border);color:var(--text2);border-radius:30px;cursor:pointer;transition:all 0.15s;box-shadow:0 3px 10px rgba(160,120,50,0.08);}
+.ranking-btn:hover{border-color:var(--gold);color:var(--gold3);transform:translateY(-2px);}
+#screen-intro{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;}
+#screen-intro.active{display:flex;}
+.intro-box{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:34px 28px;width:100%;max-width:430px;text-align:center;box-shadow:0 12px 34px rgba(160,120,50,0.14);}
+.intro-icon{font-size:56px;margin-bottom:10px;display:block;}
+.intro-name{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:25px;margin-bottom:4px;color:var(--red2);}
+.intro-desc{font-size:12.5px;color:var(--text2);margin-bottom:20px;line-height:1.7;}
+.intro-rule{font-size:12.5px;line-height:1.9;color:var(--text2);text-align:left;background:var(--surface2);border-radius:12px;padding:14px 16px;margin-bottom:20px;}
+.intro-rule strong{color:var(--red2);}
+.name-label{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:11px;letter-spacing:0.04em;color:var(--text3);margin-bottom:6px;text-align:left;}
+.name-input{width:100%;background:#fff;border:2px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--text);font-family:'Noto Sans JP',sans-serif;font-size:15px;margin-bottom:16px;outline:none;transition:border-color 0.15s;}
+.name-input:focus{border-color:var(--red2);}
+.name-input::placeholder{color:var(--text3);}
+.start-btn{width:100%;padding:16px;background:linear-gradient(90deg,#f5576c,#f59e0b);color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:17px;border:none;border-radius:14px;cursor:pointer;transition:filter 0.15s,transform 0.1s;letter-spacing:0.04em;box-shadow:0 6px 18px rgba(245,87,108,0.32);}
+.start-btn:hover{filter:brightness(1.05);}
+.start-btn:active{transform:scale(0.98);}
+.back-link{margin-top:14px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:12px;color:var(--text3);cursor:pointer;transition:color 0.15s;background:none;border:none;}
+.back-link:hover{color:var(--text);}
+#screen-quiz{min-height:100vh;}
+.quiz-header{background:var(--bg2);border-bottom:2px solid var(--border);padding:13px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:10;}
+.quiz-progress{flex:1;height:8px;background:rgba(245,158,11,0.18);border-radius:6px;overflow:hidden;min-width:30px;}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--red2),var(--gold));border-radius:6px;transition:width 0.3s;}
+.quiz-qnum{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:12px;color:var(--text2);white-space:nowrap;letter-spacing:0.04em;}
+.quiz-score{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:15px;color:var(--gold3);white-space:nowrap;}
+.quiz-timer-wrap{display:flex;align-items:baseline;gap:3px;}
+.quiz-timer{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:24px;color:var(--blue);min-width:40px;text-align:right;transition:color 0.3s;}
+.quiz-timer.danger{color:#ef4444;animation:pulse 0.5s infinite alternate;}
+@keyframes pulse{from{opacity:1;}to{opacity:0.4;}}
+.quiz-timer-label{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:11px;color:var(--text3);}
+.quiz-body{max-width:640px;margin:0 auto;padding:28px 20px 48px;width:100%;}
+#quiz-choices{max-width:100%;}
+.quiz-type-badge{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:11px;letter-spacing:0.06em;padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:14px;}
+.quiz-type-badge.type-4{background:rgba(37,99,235,0.12);color:var(--blue);}
+.quiz-type-badge.type-ox{background:rgba(245,158,11,0.16);color:var(--gold3);}
+.quiz-q{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:clamp(17px,4.4vw,22px);line-height:1.75;margin-bottom:22px;color:var(--text);max-width:100%;overflow-wrap:break-word;word-break:break-word;line-break:strict;}
+.quiz-q .yoji{font-family:'Shippori Mincho',serif;font-weight:800;color:var(--red2);letter-spacing:0.14em;}
+.choices{display:flex;flex-direction:column;gap:12px;}
+.choice-btn{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:17px 18px;text-align:left;font-family:'Noto Sans JP',sans-serif;font-weight:700;font-size:16px;color:var(--text);cursor:pointer;transition:all 0.12s;display:flex;align-items:center;gap:12px;width:100%;min-width:0;overflow-wrap:break-word;word-break:break-word;box-shadow:0 3px 10px rgba(160,120,50,0.07);}
+.choice-btn:hover:not(:disabled){background:var(--surface2);border-color:var(--gold);transform:translateX(4px);}
+.choice-btn:disabled{cursor:default;}
+.choice-btn.correct{background:rgba(22,163,74,0.12);border-color:var(--green);color:#15803d;}
+.choice-btn.wrong{background:rgba(244,63,94,0.10);border-color:var(--red);color:#be123c;}
+.choice-label{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:14px;color:#fff;background:var(--gold);min-width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;}
+.choice-btn.correct .choice-label{background:var(--green);}
+.choice-btn.wrong .choice-label{background:var(--red);}
+.ox-choices{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.ox-btn{background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:30px 16px;font-size:42px;cursor:pointer;transition:all 0.12s;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;min-width:0;box-shadow:0 4px 12px rgba(160,120,50,0.08);}
+.ox-btn span{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:12px;color:var(--text3);letter-spacing:0.06em;}
+.ox-btn:hover:not(:disabled){transform:scale(1.03);border-color:var(--gold);}
+.ox-btn:disabled{cursor:default;}
+.ox-btn.correct{background:rgba(22,163,74,0.12);border-color:var(--green);}
+.ox-btn.wrong{background:rgba(244,63,94,0.10);border-color:var(--red);}
+.next-btn{margin-top:14px;width:100%;padding:14px;background:var(--red2);color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:15px;border:none;border-radius:14px;cursor:pointer;transition:filter 0.15s;display:none;}
+.next-btn.show{display:block;}
+.next-btn:hover{filter:brightness(1.05);}
+#screen-result{min-height:100vh;display:none;flex-direction:column;align-items:center;padding:40px 20px 70px;}
+#screen-result.active{display:flex;}
+.result-box{width:100%;max-width:520px;}
+.result-genre{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.04em;color:var(--text2);margin-bottom:10px;text-align:center;}
+.result-score-wrap{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:30px;text-align:center;margin-bottom:20px;box-shadow:0 10px 30px rgba(160,120,50,0.12);}
+.result-medal{font-size:54px;margin-bottom:8px;display:block;}
+.result-score{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:66px;line-height:1;color:var(--gold3);}
+.result-score-label{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.16em;color:var(--text3);margin-bottom:16px;text-transform:uppercase;}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;}
+.result-stat{background:var(--surface2);border-radius:14px;padding:14px 8px;text-align:center;}
+.result-stat-val{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:26px;color:var(--gold3);}
+.result-stat-val.green{color:var(--green);}
+.result-stat-val.gold{color:var(--gold3);}
+.result-stat-label{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:10px;letter-spacing:0.04em;color:var(--text3);margin-top:3px;}
+.result-actions{display:flex;gap:12px;margin-bottom:24px;}
+.result-btn{flex:1;padding:14px;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:14px;border-radius:14px;cursor:pointer;transition:all 0.15s;}
+.result-btn-primary{background:linear-gradient(90deg,#f5576c,#f59e0b);color:#fff;border:none;box-shadow:0 6px 16px rgba(245,87,108,0.3);}
+.result-btn-primary:hover{filter:brightness(1.05);}
+.result-btn-secondary{background:#fff;color:var(--text2);border:2px solid var(--border);}
+.result-btn-secondary:hover{border-color:var(--gold);color:var(--gold3);}
+.wrong-section{width:100%;max-width:520px;}
+.wrong-label{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:13px;letter-spacing:0.04em;color:var(--text);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+.wrong-item{background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:18px;margin-bottom:12px;box-shadow:0 4px 12px rgba(160,120,50,0.07);}
+.wrong-item-num{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:11px;letter-spacing:0.04em;color:#fff;background:var(--red2);display:inline-block;padding:3px 10px;border-radius:20px;margin-bottom:8px;}
+.wrong-item-q{font-size:15px;line-height:1.7;color:var(--text);margin-bottom:10px;font-weight:700;}
+.wrong-item-q .yoji{font-family:'Shippori Mincho',serif;color:var(--red2);letter-spacing:0.1em;}
+.wrong-item-ans{display:flex;align-items:flex-start;gap:8px;font-size:14px;}
+.wrong-item-ans-label{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:10px;color:#fff;background:var(--green);padding:3px 9px;border-radius:20px;white-space:nowrap;margin-top:1px;}
+.wrong-item-ans-text{color:#15803d;line-height:1.5;font-weight:700;}
+.wrong-item-mean{margin-top:10px;font-size:13px;color:var(--text2);line-height:1.7;border-left:3px solid var(--gold);padding-left:12px;}
+.portal-back{display:block;text-align:center;margin-top:28px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.02em;color:var(--text2);text-decoration:none;padding:13px 20px;border:2px solid var(--border);border-radius:30px;transition:all 0.15s;background:#fff;}
+.portal-back:hover{border-color:var(--gold);color:var(--gold3);}
+#screen-ranking{min-height:100vh;padding:40px 20px 70px;}
+.ranking-wrap{max-width:600px;margin:0 auto;}
+.ranking-top{display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+.ranking-title{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:23px;color:var(--gold3);flex:1;}
+.ranking-back{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:12px;color:var(--text2);background:#fff;border:2px solid var(--border);border-radius:30px;padding:8px 16px;cursor:pointer;transition:all 0.15s;}
+.ranking-back:hover{border-color:var(--gold);color:var(--gold3);}
+.ranking-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:20px;padding-bottom:4px;}
+.ranking-tabs::-webkit-scrollbar{display:none;}
+.ranking-tab{flex-shrink:0;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.02em;padding:9px 16px;background:#fff;border:2px solid var(--border);border-radius:30px;color:var(--text2);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.ranking-tab.active{color:#fff;background:var(--red2);border-color:var(--red2);}
+.ranking-list{display:flex;flex-direction:column;gap:8px;}
+.ranking-empty{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;color:var(--text3);text-align:center;padding:32px;}
+.ranking-row{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:13px 16px;box-shadow:0 3px 10px rgba(160,120,50,0.06);}
+.ranking-row.top1{border-color:rgba(245,158,11,0.6);background:rgba(245,158,11,0.07);}
+.ranking-row.top2{border-color:rgba(150,150,150,0.4);}
+.ranking-row.top3{border-color:rgba(180,100,30,0.4);}
+.ranking-pos{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:20px;min-width:28px;color:var(--text3);}
+.ranking-pos.gold{color:#f59e0b;}.ranking-pos.silver{color:#9ca3af;}.ranking-pos.bronze{color:#c2741b;}
+.ranking-name{flex:1;font-size:15px;font-weight:700;color:var(--text);}
+.ranking-score{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:21px;color:var(--gold3);}
+.ranking-date{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text3);margin-left:6px;}
+.ranking-del{font-size:12px;color:var(--text3);background:none;border:none;cursor:pointer;padding:6px 10px;margin-top:12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;letter-spacing:0.02em;transition:color 0.15s;}
+.ranking-del:hover{color:var(--red);}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#fff;color:var(--gold3);font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;padding:12px 22px;border-radius:30px;border:2px solid var(--gold);z-index:9999;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap;box-shadow:0 8px 24px rgba(160,120,50,0.2);}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.portal-fixed-btn{position:fixed;bottom:20px;left:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:rgba(255,255,255,0.95);color:var(--gold3);font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.02em;border-radius:30px;border:2px solid rgba(245,158,11,0.4);text-decoration:none;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(160,120,50,0.18);transition:all 0.15s;white-space:nowrap;}
+.portal-fixed-btn:hover{border-color:var(--gold);transform:translateY(-2px);}
+@media(max-width:480px){.genres-grid{grid-template-columns:1fr 1fr;}.result-actions{flex-direction:column;}.portal-fixed-btn{bottom:14px;left:14px;padding:9px 14px;font-size:11px;}.quiz-header{padding:12px 14px;gap:10px;}.quiz-body{padding:24px 16px 48px;}.quiz-timer{font-size:22px;}.choice-btn{font-size:15px;padding:16px;}}
+@media(max-width:360px){.genres-grid{grid-template-columns:1fr;}.ox-btn{padding:24px 10px;font-size:36px;}.quiz-header{gap:8px;}}
+/* ===== 早押し: タイプライター & バザー ===== */
+.cursor-blink{display:inline-block;width:3px;height:1.05em;background:var(--red2);vertical-align:text-bottom;margin-left:2px;animation:caret 0.6s ease-in-out infinite;}
+@keyframes caret{0%,100%{opacity:1;}50%{opacity:0;}}
+.quiz-q{min-height:96px;}
+.buzzer-btn{margin-top:8px;width:100%;padding:20px;border:none;border-radius:16px;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:19px;letter-spacing:0.04em;color:#fff;cursor:pointer;background:linear-gradient(90deg,#f5576c,#fb7185);box-shadow:0 8px 24px rgba(245,87,108,0.4);animation:buzz 1s ease-in-out infinite;transition:transform 0.1s;}
+.buzzer-btn:active{transform:scale(0.96);animation:none;}
+@keyframes buzz{0%,100%{transform:scale(1);}50%{transform:scale(1.04);}}
+/* ===== 早押し: 正誤オーバーレイ ===== */
+.result-overlay{display:none;position:fixed;inset:0;z-index:9990;justify-content:center;align-items:center;padding:20px;}
+.result-overlay.show{display:flex;}
+.result-overlay::before{content:'';position:absolute;inset:0;background:rgba(70,50,20,0.42);backdrop-filter:blur(4px);}
+.result-box-ov{position:relative;z-index:1;background:var(--surface);border:3px solid var(--border);border-radius:22px;padding:30px 26px;max-width:430px;width:100%;text-align:center;animation:popIn 0.35s cubic-bezier(0.175,0.885,0.32,1.275);max-height:88vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,0.25);}
+.result-box-ov.correct{border-color:var(--green);box-shadow:0 0 40px rgba(22,163,74,0.25);}
+.result-box-ov.incorrect{border-color:var(--red);box-shadow:0 0 40px rgba(244,63,94,0.22);}
+@keyframes popIn{from{transform:scale(0.6);opacity:0;}50%{transform:scale(1.08);}to{transform:scale(1);opacity:1;}}
+.result-emoji{font-size:54px;margin-bottom:6px;}
+.result-label-ov{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:26px;margin-bottom:14px;}
+.result-box-ov.correct .result-label-ov{color:var(--green);}
+.result-box-ov.incorrect .result-label-ov{color:var(--red);}
+.result-ans-show{background:var(--surface2);border-radius:14px;padding:15px;margin-bottom:12px;text-align:left;}
+.result-ans-q{font-size:13.5px;color:var(--text2);line-height:1.7;margin-bottom:8px;font-weight:700;}
+.result-ans-q .yoji{font-family:'Shippori Mincho',serif;font-weight:800;color:var(--red2);letter-spacing:0.1em;}
+.result-ans-a{font-size:19px;font-weight:900;color:var(--gold3);font-family:'Zen Maru Gothic',sans-serif;}
+.result-feedback{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:10px;font-weight:700;}
+.result-feedback .hl{font-weight:900;}
+.result-feedback .hl.plus{color:var(--green);}
+.result-feedback .hl.minus{color:var(--red);}
+.result-mean{font-size:13px;color:var(--text2);line-height:1.7;background:rgba(245,158,11,0.10);border:2px solid rgba(245,158,11,0.25);border-radius:12px;padding:11px 13px;margin-bottom:20px;text-align:left;}
+.result-mean:empty{display:none;}
+#ov-next-btn{margin-top:0;}
+#toast.ok{border-color:var(--green);color:#15803d;}
+#toast.ng{border-color:var(--red);color:#be123c;}
+</style>
+</head>
+<body>
+<div id="screen-top" class="screen active">
+  <div class="top-hero">
+    <div class="top-eyebrow">Tommy's Quiz</div>
+    <h1 class="top-title">小学6年生の<span>楽習クイズ</span></h1>
+    <p class="top-sub">国語・算数・理科・社会を、早押しクイズで楽しく学ぼう！</p>
+    <div class="top-rule">📋 制限時間：<strong>120秒</strong> ／ 各ジャンル<strong>10問</strong>ランダム出題<br>✅ 正解 → <strong>+10点</strong> ＋ 時間 +5秒<br>❌ まちがい → 減点なし ＋ 時間 −5秒<br>🏆 のこり時間がそのままボーナス点に！<br>⚡ 問題が出たら「回答する！」を押して答えをえらぼう<br>👆 ジャンルカードを<strong>クリックですぐスタート</strong>（名前は入れなくてOK）<br>【4択】と【○×】がまざって出ます</div>
+  </div>
+  <div class="genres-wrap">
+    <div class="genres-label">📚 ジャンルをえらんでクリック → すぐスタート！</div>
+    <div class="genres-hint">👆 カードをクリックするとすぐ始まるよ！（次の画面はスタートを押すだけの最後の確認）</div>
+    <div class="genres-grid" id="genres-grid"></div>
+    <div class="ranking-btn-wrap"><button class="ranking-btn" onclick="showRanking()">🏆 スコアランキングを見る</button></div>
+  </div>
+</div>
+<div id="screen-intro" class="screen">
+  <div class="intro-box">
+    <span class="intro-icon" id="intro-icon"></span>
+    <div class="intro-name" id="intro-name"></div>
+    <div class="intro-desc" id="intro-desc"></div>
+    <div class="intro-rule">制限時間：<strong>120秒</strong> ／ 10問ランダム（4択＋○×）<br>✅ 正解 → <strong>+10点</strong> ＋ 時間 +5秒<br>❌ まちがい → 減点なし ＋ 時間 −5秒<br>🏆 のこり時間がそのままボーナス点に！<br>⚡ 問題が出たら「回答する！」で答えが出るよ</div>
+    <div class="name-label">なまえ（ランキングに出ます）</div>
+    <input class="name-input" id="name-input" type="text" maxlength="20" placeholder="プレーヤー名（入れなくてもOK）">
+    <button class="start-btn" onclick="startGame()">スタート ▶</button>
+    <button class="back-link" onclick="showScreen('screen-top')">← もどる</button>
+  </div>
+</div>
+<div id="screen-quiz" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-qnum" id="quiz-qnum">Q1 / 10</div>
+    <div class="quiz-progress"><div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%"></div></div>
+    <div class="quiz-score" id="quiz-score">0 点</div>
+    <div class="quiz-timer-wrap"><div class="quiz-timer" id="quiz-timer">120</div><div class="quiz-timer-label">秒</div></div>
+  </div>
+  <div class="quiz-body">
+    <div class="quiz-type-badge" id="quiz-type-badge">4択</div>
+    <div class="quiz-q" id="quiz-q"><span class="cursor-blink"></span></div>
+    <div id="quiz-choices" style="display:none;"></div>
+    <button class="buzzer-btn" id="buzzer-btn" onclick="onBuzzer()">⚡ 回答する！</button>
+  </div>
+</div>
+<div id="screen-result" class="screen">
+  <div class="result-box">
+    <div class="result-genre" id="result-genre"></div>
+    <div class="result-score-wrap">
+      <span class="result-medal" id="result-medal">🏆</span>
+      <div class="result-score" id="result-score">0</div>
+      <div class="result-score-label">TOTAL SCORE</div>
+      <div class="result-stats">
+        <div class="result-stat"><div class="result-stat-val green" id="result-correct">0</div><div class="result-stat-label">正解数</div></div>
+        <div class="result-stat"><div class="result-stat-val" id="result-wrong">0</div><div class="result-stat-label">まちがい</div></div>
+        <div class="result-stat"><div class="result-stat-val gold" id="result-bonus">+0</div><div class="result-stat-label">時間ボーナス</div></div>
+      </div>
+    </div>
+    <div class="result-actions">
+      <button class="result-btn result-btn-primary" onclick="retryGame()">もう一度ちょうせん</button>
+      <button class="result-btn result-btn-secondary" onclick="showScreen('screen-top')">← トップへ</button>
+    </div>
+  </div>
+  <div class="wrong-section" id="wrong-section"></div>
+  <a class="portal-back" href="https://pecpec37-gift.github.io/portal/">← とみやんのゲームランド（ポータルサイトに戻る）</a>
+</div>
+<div id="screen-ranking" class="screen">
+  <div class="ranking-wrap">
+    <div class="ranking-top"><div class="ranking-title">🏆 スコアランキング</div><button class="ranking-back" onclick="showScreen('screen-top')">← トップへ</button></div>
+    <div class="ranking-tabs" id="ranking-tabs"></div>
+    <div class="ranking-list" id="ranking-list"></div>
+    <div style="text-align:center;margin-top:16px;"><button class="ranking-del" onclick="deleteRanking()">🗑️ このジャンルの記録を消す</button></div>
+  </div>
+</div>
+<div class="result-overlay" id="result-overlay">
+  <div class="result-box-ov" id="result-box-ov">
+    <div class="result-emoji" id="result-emoji">✅</div>
+    <div class="result-label-ov" id="result-label-ov">正解！</div>
+    <div class="result-ans-show">
+      <div class="result-ans-q" id="result-ov-q"></div>
+      <div class="result-ans-a" id="result-ov-a"></div>
+    </div>
+    <div class="result-feedback" id="result-ov-fb"></div>
+    <div class="result-mean" id="result-ov-mean"></div>
+    <button class="start-btn" id="ov-next-btn" onclick="nextQuestion()">次の問題へ →</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+<a class="portal-fixed-btn" href="https://pecpec37-gift.github.io/portal/">← ポータルサイトに戻る</a>
+<script>
+const GENRES=[
+  {id:'yoji',   icon:'📜',name:'四字熟語',     color:'#f43f5e',desc:'意味あて＆かくれた漢字あてに挑戦！'},
+  {id:'kokugo', icon:'📖',name:'漢字・ことば', color:'#f59e0b',desc:'故事成語・敬語・同音異義語・古典・ことわざ'},
+  {id:'sansu',  icon:'🔢',name:'算数',         color:'#2563eb',desc:'対称・分数のかけわり・円の面積・比・場合の数'},
+  {id:'rika',   icon:'🔬',name:'理科',         color:'#16a34a',desc:'燃え方・体・植物・水よう液・てこ・月と大地'},
+  {id:'shakai', icon:'🗾',name:'社会',         color:'#8b5cf6',desc:'歴史人物・できごと・憲法・三権分立・国際'},
+  {id:'zatsu',  icon:'💡',name:'なぜなぜ雑学', color:'#ec4899',desc:'宇宙と星・体のふしぎ・しぜん・楽しい雑学'},
+];
+// q:問題文 / c:4択（先頭が正解、表示時にシャッフル） / a:正解index（4択は0） / m:解説（フィードバック・復習で表示）
+const DB={
+  yoji:[
+  {type:'4', q:'自分に都合のよいように言ったり行ったりすることを表す四字熟語は？', c:['我田引水','温故知新','千差万別','大同小異'], a:0, m:'我田引水（がでんいんすい）。'},
+  {type:'4', q:'古いことを学んで、新しい知識や考えを得ることを表すのは？', c:['温故知新','我田引水','馬耳東風','四苦八苦'], a:0, m:'温故知新（おんこちしん）。'},
+  {type:'4', q:'多くのものが、それぞれにちがっていることを表すのは？', c:['千差万別','大同小異','五里霧中','用意周到'], a:0, m:'千差万別（せんさばんべつ）。'},
+  {type:'4', q:'だいたいは同じで、細かい点だけがちがうことを表すのは？', c:['大同小異','千差万別','言語道断','単刀直入'], a:0, m:'大同小異（だいどうしょうい）。'},
+  {type:'4', q:'人の意見や注意を聞き流してしまうことを表すのは？', c:['馬耳東風','我田引水','温故知新','取捨選択'], a:0, m:'馬耳東風（ばじとうふう）。'},
+  {type:'4', q:'とても苦労することを表す四字熟語は？', c:['四苦八苦','五里霧中','用意周到','大同小異'], a:0, m:'四苦八苦（しくはっく）。'},
+  {type:'4', q:'どうしてよいか見当がつかず、迷うことを表すのは？', c:['五里霧中','四苦八苦','馬耳東風','千差万別'], a:0, m:'五里霧中（ごりむちゅう）。'},
+  {type:'4', q:'準備がよく整っていて、手抜かりがないことを表すのは？', c:['用意周到','取捨選択','言語道断','単刀直入'], a:0, m:'用意周到（よういしゅうとう）。'},
+  {type:'4', q:'もってのほかで、言葉にできないほどひどいことを表すのは？', c:['言語道断','大同小異','五里霧中','用意周到'], a:0, m:'言語道断（ごんごどうだん）。'},
+  {type:'4', q:'前置きなしに、いきなり大事な話に入ることを表すのは？', c:['単刀直入','取捨選択','馬耳東風','四苦八苦'], a:0, m:'単刀直入（たんとうちょくにゅう）。'},
+  {type:'4', q:'命令や決まりがすぐ変わって、あてにならないことを表すのは？', c:['朝令暮改','温故知新','用意周到','大同小異'], a:0, m:'朝令暮改（ちょうれいぼかい）。'},
+  {type:'4', q:'必要なものを取り、いらないものを捨てることを表すのは？', c:['取捨選択','千差万別','言語道断','馬耳東風'], a:0, m:'取捨選択（しゅしゃせんたく）。'},
+  {type:'4', q:'わずかな時間、ほんの短い間を表す四字熟語は？', c:['一朝一夕','五里霧中','用意周到','朝令暮改'], a:0, m:'一朝一夕（いっちょういっせき）。'},
+  {type:'4', q:'危険がすぐそこまでせまっていることを表すのは？', c:['危機一髪','絶体絶命','言語道断','四苦八苦'], a:0, m:'危機一髪（ききいっぱつ）。'},
+  {type:'4', q:'にげ場がなく、追いつめられた状態を表すのは？', c:['絶体絶命','危機一髪','五里霧中','大同小異'], a:0, m:'絶体絶命（ぜったいぜつめい）。「体」が正しい。'},
+  {type:'4', q:'かくれた漢字をえらぼう：我田引〇', c:['水','地','力','流'], a:0, m:'我田引水（がでんいんすい）。'},
+  {type:'4', q:'かくれた漢字をえらぼう：温〇知新', c:['故','古','固','個'], a:0, m:'温故知新（おんこちしん）。'},
+  {type:'4', q:'かくれた漢字をえらぼう：〇苦八苦', c:['四','五','三','七'], a:0, m:'四苦八苦（しくはっく）。'},
+  {type:'4', q:'かくれた漢字をえらぼう：五里〇中', c:['霧','夢','務','無'], a:0, m:'五里霧中（ごりむちゅう）。'},
+  {type:'4', q:'かくれた漢字をえらぼう：言語道〇', c:['断','段','談','団'], a:0, m:'言語道断（ごんごどうだん）。'},
+  {type:'4', q:'かくれた漢字をえらぼう：単刀直〇', c:['入','人','日','込'], a:0, m:'単刀直入（たんとうちょくにゅう）。'},
+  {type:'4', q:'かくれた漢字をえらぼう：危機一〇', c:['髪','発','発見','張'], a:0, m:'危機一髪（ききいっぱつ）。「髪」が正しい。'},
+  {type:'4', q:'かくれた漢字をえらぼう：絶〇絶命', c:['体','対','大','態'], a:0, m:'絶体絶命（ぜったいぜつめい）。「体」が正しい。'},
+  {type:'4', q:'かくれた漢字をえらぼう：取〇選択', c:['捨','拾','者','舎'], a:0, m:'取捨選択（しゅしゃせんたく）。'},
+  {type:'4', q:'かくれた漢字をえらぼう：馬耳東〇', c:['風','雨','北','面'], a:0, m:'馬耳東風（ばじとうふう）。'},
+  {type:'4', q:'かくれた漢字をえらぼう：千差万〇', c:['別','別れ','変','回'], a:0, m:'千差万別（せんさばんべつ）。'},
+  {type:'ox', q:'「温故知新」は、古いことを学んで新しい知識を得るという意味である。', a:true, m:'その通りです。'},
+  {type:'ox', q:'「絶体絶命」の「体」は、本当は「対」と書くのが正しい。', a:false, m:'「体」が正しい書き方です。'},
+  ],
+  kokugo:[
+  {type:'4', q:'「つじつまが合わないこと」を表す故事成語は？', c:['矛盾','蛇足','推敲','五十歩百歩'], a:0, m:'「矛盾（むじゅん）」。'},
+  {type:'4', q:'「よけいなつけ足し」を表す故事成語は？', c:['蛇足','矛盾','推敲','他山の石'], a:0, m:'「蛇足（だそく）」。'},
+  {type:'4', q:'「文章を何度も練り直すこと」を表す故事成語は？', c:['推敲','蛇足','矛盾','五十歩百歩'], a:0, m:'「推敲（すいこう）」。'},
+  {type:'4', q:'「ちがいはあっても、たいした差はないこと」を表すのは？', c:['五十歩百歩','他山の石','蛇足','推敲'], a:0, m:'「五十歩百歩」。'},
+  {type:'4', q:'「他人の言動も自分をみがく助けになる」ことを表す故事成語は？', c:['他山の石','五十歩百歩','蛇足','矛盾'], a:0, m:'「他山の石」。'},
+  {type:'4', q:'「もらう」の謙譲語はどれ？', c:['いただく','くださる','もらわれる','差し上げる'], a:0, m:'「いただく」が謙譲語。'},
+  {type:'4', q:'「する」の尊敬語はどれ？', c:['なさる','いたす','される','やる'], a:0, m:'「なさる」が尊敬語。「いたす」は謙譲語。'},
+  {type:'4', q:'「いる」の尊敬語はどれ？', c:['いらっしゃる','おる','存じる','いられる'], a:0, m:'「いらっしゃる」が尊敬語。「おる」は謙譲語。'},
+  {type:'4', q:'「知っている」の謙譲語はどれ？', c:['存じている','ご存じだ','知られる','知ってる'], a:0, m:'「存じている」が謙譲語。'},
+  {type:'4', q:'左右がぴったりつり合う「タイショウ」の正しい漢字は？', c:['対称','対象','対照','大将'], a:0, m:'つり合いは「対称」。'},
+  {type:'4', q:'「調査のタイショウ」（ねらい・相手）の正しい漢字は？', c:['対象','対称','対照','大将'], a:0, m:'ねらい・相手は「対象」。'},
+  {type:'4', q:'「品質をホショウする」の正しい漢字は？', c:['保証','保障','補償','保性'], a:0, m:'品質を請け合うのは「保証」。'},
+  {type:'4', q:'「持」「指」「打」に共通する部首は？', c:['てへん','きへん','さんずい','くさかんむり'], a:0, m:'すべて「てへん」。'},
+  {type:'4', q:'「花」「草」「茶」に共通する部首は？', c:['くさかんむり','たけかんむり','うかんむり','てへん'], a:0, m:'すべて「くさかんむり」。'},
+  {type:'4', q:'「不・無・非・未」は、どんな意味を表す漢字？', c:['打ち消し（否定）','数','時間','場所'], a:0, m:'どれも打ち消しの意味。'},
+  {type:'4', q:'「いまは昔、竹取の翁といふ者ありけり」で始まる物語は？', c:['竹取物語','源氏物語','枕草子','平家物語'], a:0, m:'日本最古とされる物語「竹取物語」。'},
+  {type:'4', q:'「祇園精舎の鐘の声…」で始まる軍記物語は？', c:['平家物語','竹取物語','枕草子','徒然草'], a:0, m:'「平家物語」。'},
+  {type:'4', q:'清少納言が書いたとされる随筆は？', c:['枕草子','源氏物語','竹取物語','平家物語'], a:0, m:'清少納言の「枕草子」。'},
+  {type:'4', q:'紫式部が書いたとされる長編物語は？', c:['源氏物語','枕草子','平家物語','徒然草'], a:0, m:'紫式部の「源氏物語」。'},
+  {type:'4', q:'ことわざ「( )の耳に念仏」（言っても効き目がない）の( )は？', c:['馬','犬','猫','牛'], a:0, m:'「馬の耳に念仏」。'},
+  {type:'4', q:'ことわざ「( )に小判」（価値がわからない）の( )は？', c:['猫','犬','馬','豚'], a:0, m:'「猫に小判」。'},
+  {type:'4', q:'慣用句「( )を長くして待つ」（待ち遠しい）の( )は？', c:['首','手','足','目'], a:0, m:'「首を長くして待つ」。'},
+  {type:'4', q:'慣用句「( )が痛い」（弱点をつかれてつらい）の( )は？', c:['耳','目','口','鼻'], a:0, m:'「耳が痛い」。'},
+  {type:'4', q:'慣用句「( )が高い」（とくいでほこらしい）の( )は？', c:['鼻','目','手','背'], a:0, m:'「鼻が高い」。'},
+  {type:'4', q:'慣用句「( )をかける」（とても期待する・大切にする）の( )は？', c:['手塩','水','油','水玉'], a:0, m:'「手塩にかける」。'},
+  {type:'4', q:'三字熟語で「松・竹・梅」のように同じなかまを並べた形を何という？', c:['並立（へい立）の関係','主語と述語','打ち消し','修飾語'], a:0, m:'似たなかまを対等に並べた組み立て。'},
+  {type:'4', q:'「春夏秋冬」のように、漢字を四つ対等に並べた熟語の組み立ては？', c:['対等に並べる','打ち消し','主述','上が下を修飾'], a:0, m:'同じなかまを対等に並べた組み立て。'},
+  {type:'ox', q:'「枕草子」は、紫式部が書いたとされる作品である。', a:false, m:'「枕草子」は清少納言の作品です。'},
+  {type:'ox', q:'「いただく」は「もらう」の謙譲語である。', a:true, m:'その通りです。'},
+  {type:'ox', q:'「不・無・非・未」は、どれも打ち消しの意味を表す。', a:true, m:'その通りです。'},
+  ],
+  sansu:[
+  {type:'4', q:'1本の直線で折ると、両側がぴったり重なる図形を何という？', c:['線対称','点対称','合同','拡大図'], a:0, m:'線対称な図形。'},
+  {type:'4', q:'ある点を中心に180度回すと、もとの形に重なる図形を何という？', c:['点対称','線対称','拡大図','縮図'], a:0, m:'点対称な図形。'},
+  {type:'4', q:'線対称な図形で、折り目になる直線を何という？', c:['対称の軸','対称の中心','中央値','底辺'], a:0, m:'対称の軸。'},
+  {type:'4', q:'2/3 × 3/4 を計算すると？', c:['1/2','6/7','5/7','1/4'], a:0, m:'分子・分母をかけて6/12＝1/2。'},
+  {type:'4', q:'3/4 ÷ 2/3 を計算すると？', c:['9/8','6/12','8/9','1/2'], a:0, m:'わる数の逆数をかけて3/4×3/2＝9/8。'},
+  {type:'4', q:'分数のわり算は、わる数を何にしてかける？', c:['逆数','整数','小数','分母'], a:0, m:'わる数の逆数をかける。'},
+  {type:'4', q:'5の逆数はいくつ？', c:['1/5','5','−5','0.5'], a:0, m:'逆数は1/5。'},
+  {type:'4', q:'3/4の逆数はいくつ？', c:['4/3','3/4','1/4','7'], a:0, m:'分母と分子を入れかえて4/3。'},
+  {type:'4', q:'半径10cmの円の面積は？（円周率3.14）', c:['314cm²','31.4cm²','62.8cm²','100cm²'], a:0, m:'10×10×3.14＝314cm²。'},
+  {type:'4', q:'円の面積の式は「半径 × 半径 ×( )」。( )は？', c:['3.14（円周率）','2','直径','3.41'], a:0, m:'円の面積＝半径×半径×円周率。'},
+  {type:'4', q:'底面積20cm²・高さ5cmの角柱の体積は？', c:['100cm³','25cm³','40cm³','200cm³'], a:0, m:'底面積×高さ＝20×5＝100cm³。'},
+  {type:'4', q:'角柱や円柱の体積は「( )× 高さ」で求める。( )は？', c:['底面積','直径','円周','対角線'], a:0, m:'体積＝底面積×高さ。'},
+  {type:'4', q:'比「4:6」をできるだけ簡単にすると？', c:['2:3','3:2','8:12','1:2'], a:0, m:'両方を2でわって2:3。'},
+  {type:'4', q:'比「2:3」で、2にあたる量が6のとき、3にあたる量は？', c:['9','6','12','4'], a:0, m:'2が6＝3倍なので3×3＝9。'},
+  {type:'4', q:'一方が2倍3倍になると、もう一方も2倍3倍になる関係は？', c:['比例','反比例','対称','平均'], a:0, m:'比例の関係。'},
+  {type:'4', q:'一方が2倍になると、もう一方が1/2になる関係は？', c:['反比例','比例','対称','拡大'], a:0, m:'反比例の関係。'},
+  {type:'4', q:'実際の長さを1/1000などに縮めてかいた図を何という？', c:['縮図','拡大図','見取図','展開図'], a:0, m:'縮図。'},
+  {type:'4', q:'A・B・Cの3人を1列に並べる並べ方は何通り？', c:['6通り','3通り','9通り','12通り'], a:0, m:'3×2×1＝6通り。'},
+  {type:'4', q:'A・B・C・Dの4人から2人を選ぶ組み合わせは何通り？', c:['6通り','8通り','12通り','4通り'], a:0, m:'4人から2人の組み合わせは6通り。'},
+  {type:'4', q:'10円玉を2回投げたときの、表・裏の出方は何通り？', c:['4通り','2通り','3通り','6通り'], a:0, m:'表表・表裏・裏表・裏裏で4通り。'},
+  {type:'4', q:'データをいくつかの区間に分けて整理した表を何という？', c:['度数分布表','時こく表','九九表','早見表'], a:0, m:'度数分布表。'},
+  {type:'4', q:'データをならべたとき、ちょうどまん中にくる値を何という？', c:['中央値','平均値','最頻値','合計'], a:0, m:'中央値（メジアン）。'},
+  {type:'4', q:'データの中で、いちばん多く出てくる値を何という？', c:['最頻値','中央値','平均値','差'], a:0, m:'最頻値（モード）。'},
+  {type:'4', q:'合計を個数でわって求める代表値を何という？', c:['平均値','中央値','最頻値','合計値'], a:0, m:'平均値。'},
+  {type:'4', q:'x × 3 = 12 のとき、x はいくつ？', c:['4','9','36','3'], a:0, m:'12÷3＝4。'},
+  {type:'4', q:'円の半径が2倍になると、円の面積は何倍になる？', c:['4倍','2倍','3倍','6倍'], a:0, m:'面積は半径×半径なので2×2＝4倍。'},
+  {type:'4', q:'直径6cmの円の面積は？（円周率3.14）', c:['28.26cm²','18.84cm²','113.04cm²','9.42cm²'], a:0, m:'半径3cm。3×3×3.14＝28.26cm²。'},
+  {type:'4', q:'三角形の3つの角の大きさの和は？', c:['180度','360度','90度','270度'], a:0, m:'三角形の内角の和は180度。'},
+  {type:'4', q:'正方形のように、すべての辺と角が等しい多角形を何という？', c:['正多角形','台形','ひし形','平行四辺形'], a:0, m:'正多角形。'},
+  {type:'4', q:'1辺2cmの立方体の体積は？', c:['8cm³','6cm³','4cm³','12cm³'], a:0, m:'2×2×2＝8cm³。'},
+  {type:'4', q:'文字を使った式で、わからない数を表すのによく使う文字は？', c:['x（エックス）','+','÷','%'], a:0, m:'xなどの文字でわからない数を表す。'},
+  {type:'4', q:'「全体の量 ÷ 個数」で求められる、ならした大きさを何という？', c:['平均','割合','比','差'], a:0, m:'平均。'},
+  {type:'ox', q:'円の面積は「半径 × 半径 × 円周率」で求められる。', a:true, m:'その通りです。'},
+  {type:'ox', q:'比例では、一方が増えるともう一方は必ず減る。', a:false, m:'それは反比例の説明です。比例は同じように増えます。'},
+  ],
+  rika:[
+  {type:'4', q:'ものが燃えるときに使われる気体は？', c:['酸素','ちっ素','二酸化炭素','水素'], a:0, m:'燃焼には酸素が使われる。'},
+  {type:'4', q:'ものが燃えたあとに増える気体は？', c:['二酸化炭素','酸素','ちっ素','水素'], a:0, m:'燃えると二酸化炭素が増える。'},
+  {type:'4', q:'二酸化炭素があるか調べるのに使う液は？', c:['石灰水','ヨウ素液','食塩水','せっけん水'], a:0, m:'石灰水は二酸化炭素で白くにごる。'},
+  {type:'4', q:'だ液には、でんぷんを何に変えるはたらきがある？', c:['糖','しぼう','たんぱく質','水'], a:0, m:'だ液はでんぷんを糖に変える。'},
+  {type:'4', q:'食べ物の養分を主に吸収するのは、体のどこ？', c:['小腸','胃','大腸','かん臓'], a:0, m:'養分は主に小腸で吸収される。'},
+  {type:'4', q:'肺では、酸素と何を交かんしている？', c:['二酸化炭素','ちっ素','水素','水'], a:0, m:'酸素を取り入れ、二酸化炭素を出す。'},
+  {type:'4', q:'吸収した養分を一時的にたくわえる臓器は？', c:['かん臓','心臓','肺','小腸'], a:0, m:'かん臓が養分をたくわえる。'},
+  {type:'4', q:'植物が日光を受けて、でんぷんなどの養分をつくることを何という？', c:['光合成','蒸散','呼吸','受粉'], a:0, m:'緑の葉で光合成を行う。'},
+  {type:'4', q:'葉まで運ばれた水が、水じょう気となって出ていくことを何という？', c:['蒸散','光合成','呼吸','吸水'], a:0, m:'蒸散。'},
+  {type:'4', q:'植物が水を主に取り入れるのはどこ？', c:['根','葉','花','実'], a:0, m:'根から水を吸い上げる。'},
+  {type:'4', q:'でんぷんがあるかどうかを調べるのに使う液は？', c:['ヨウ素液','石灰水','食塩水','酢'], a:0, m:'でんぷんはヨウ素液で青むらさき色になる。'},
+  {type:'4', q:'「食べる・食べられる」のひとつながりの関係を何という？', c:['食物連鎖','光合成','蒸散','受粉'], a:0, m:'食物連鎖。'},
+  {type:'4', q:'食物連鎖のはじまりとなる、自分で養分をつくる生き物は？', c:['植物','肉食動物','草食動物','きん類'], a:0, m:'植物が出発点。'},
+  {type:'4', q:'青色リトマス紙を赤色に変えるのは、何性の水よう液？', c:['酸性','アルカリ性','中性','無し'], a:0, m:'酸性は青リトマスを赤にする。'},
+  {type:'4', q:'赤色リトマス紙を青色に変えるのは、何性の水よう液？', c:['アルカリ性','酸性','中性','無し'], a:0, m:'アルカリ性は赤リトマスを青にする。'},
+  {type:'4', q:'炭酸水にとけている気体は？', c:['二酸化炭素','酸素','ちっ素','水素'], a:0, m:'炭酸水は二酸化炭素がとけた水よう液。'},
+  {type:'4', q:'うすい塩酸に鉄を入れるとどうなる？', c:['あわを出してとける','こおる','色が消える','何も変わらない'], a:0, m:'水素のあわを出してとける。'},
+  {type:'4', q:'食塩水は何性の水よう液？', c:['中性','酸性','アルカリ性','強酸性'], a:0, m:'食塩水は中性。'},
+  {type:'4', q:'てこで、棒を支える点を何という？', c:['支点','力点','作用点','中点'], a:0, m:'支点。'},
+  {type:'4', q:'てこで、力を加える点を何という？', c:['力点','支点','作用点','起点'], a:0, m:'力点。'},
+  {type:'4', q:'てこがつり合うのは「おもりの重さ ×( )」が左右で等しいとき。( )は？', c:['支点からのきょり','おもりの色','棒の太さ','時間'], a:0, m:'重さ×支点からのきょりが等しいときつり合う。'},
+  {type:'4', q:'てこで、支点から力点までを長くすると、加える力は？', c:['小さくてすむ','大きく必要','変わらない','0になる'], a:0, m:'力点を遠くするほど小さな力ですむ。'},
+  {type:'4', q:'月が光って見えるのは、何の光を反射しているから？', c:['太陽','星','地球','自分の光'], a:0, m:'月は太陽の光を反射している。'},
+  {type:'4', q:'月の形が日によって変わって見えるのは、主に何が変わるから？', c:['太陽との位置関係','月の大きさ','月の色','地球の重さ'], a:0, m:'太陽の光の当たり方（位置関係）が変わるため。'},
+  {type:'4', q:'しまもように重なった地層をつくる主なはたらきは？', c:['流れる水','風だけ','月の光','電気'], a:0, m:'流れる水の運ぱん・たい積でできる。'},
+  {type:'4', q:'大昔の生き物のあとが地層に残ったものを何という？', c:['化石','鉱石','よう岩','石灰水'], a:0, m:'化石。'},
+  {type:'4', q:'火山のふん火でふき出す、どろどろにとけたものは？', c:['マグマ（よう岩）','化石','地下水','石灰'], a:0, m:'マグマ（地表に出るとよう岩）。'},
+  {type:'4', q:'地しんで大きくゆれた地面のずれを何という？', c:['断層','化石','地層','たい積'], a:0, m:'断層。'},
+  {type:'4', q:'呼吸で体に取り入れ、ものが燃えるときにも使われる気体は？', c:['酸素','二酸化炭素','ちっ素','水素'], a:0, m:'どちらも酸素を使う。'},
+  {type:'4', q:'血液中で、酸素を全身に運ぶはたらきをするのは？', c:['赤血球','白血球','血小板','血しょう'], a:0, m:'赤血球が酸素を運ぶ。'},
+  {type:'ox', q:'ものが燃えると酸素が使われ、二酸化炭素ができる。', a:true, m:'その通りです。'},
+  {type:'ox', q:'月は、自分で光を出してかがやいている。', a:false, m:'月は太陽の光を反射しています。'},
+  {type:'ox', q:'だ液には、でんぷんを糖に変えるはたらきがある。', a:true, m:'その通りです。'},
+  ],
+  shakai:[
+  {type:'4', q:'十七条の憲法を定め、政治のしくみを整えたとされる人物は？', c:['聖徳太子','聖武天皇','藤原道長','中大兄皇子'], a:0, m:'聖徳太子。'},
+  {type:'4', q:'中臣鎌足とともに「大化の改新」を進めた人物は？', c:['中大兄皇子','聖徳太子','源頼朝','足利義満'], a:0, m:'中大兄皇子（のちの天智天皇）。'},
+  {type:'4', q:'奈良の東大寺に大仏をつくらせた天皇は？', c:['聖武天皇','聖徳太子','藤原道長','徳川家康'], a:0, m:'聖武天皇。'},
+  {type:'4', q:'平安時代、むすめを天皇のきさきにして大きな力をもった貴族は？', c:['藤原道長','聖徳太子','源頼朝','織田信長'], a:0, m:'藤原道長。'},
+  {type:'4', q:'鎌倉に幕府を開いた武士は？', c:['源頼朝','足利義満','徳川家康','豊臣秀吉'], a:0, m:'源頼朝。'},
+  {type:'4', q:'室町幕府の三代将軍で、金閣を建てたのは？', c:['足利義満','源頼朝','織田信長','徳川家光'], a:0, m:'足利義満。'},
+  {type:'4', q:'鉄砲やキリスト教が伝わったころ、天下統一を進めた武将は？', c:['織田信長','豊臣秀吉','徳川家康','足利義満'], a:0, m:'織田信長。'},
+  {type:'4', q:'太閤検地や刀狩を行い、天下統一をなしとげた人物は？', c:['豊臣秀吉','織田信長','徳川家康','源頼朝'], a:0, m:'豊臣秀吉。'},
+  {type:'4', q:'関ヶ原の戦いに勝ち、江戸に幕府を開いた人物は？', c:['徳川家康','豊臣秀吉','織田信長','足利義満'], a:0, m:'徳川家康。'},
+  {type:'4', q:'1853年、黒船で来航し、日本に開国をせまったアメリカ人は？', c:['ペリー','ザビエル','福沢諭吉','伊藤博文'], a:0, m:'ペリー。'},
+  {type:'4', q:'「学問のすゝめ」を書いた、明治時代の思想家は？', c:['福沢諭吉','伊藤博文','聖徳太子','西郷隆盛'], a:0, m:'福沢諭吉。'},
+  {type:'4', q:'日本で最初の内閣総理大臣になったのは？', c:['伊藤博文','徳川家康','福沢諭吉','聖徳太子'], a:0, m:'伊藤博文。'},
+  {type:'4', q:'縄文時代の人々が食べ物の残りなどを捨てた場所のあとを何という？', c:['貝塚','古墳','前方後円墳','城'], a:0, m:'貝塚。'},
+  {type:'4', q:'弥生時代に大陸から伝わり、人々の生活を大きく変えたものは？', c:['米づくり（稲作）','鉄砲','活版印刷','自動車'], a:0, m:'米づくり（稲作）。'},
+  {type:'4', q:'大きな墓「古墳」がさかんにつくられた時代を何という？', c:['古墳時代','縄文時代','飛鳥時代','江戸時代'], a:0, m:'古墳時代。'},
+  {type:'4', q:'聖徳太子が建てた、現存する最古の木造建築といわれる寺は？', c:['法隆寺','東大寺','金閣','清水寺'], a:0, m:'法隆寺。'},
+  {type:'4', q:'江戸時代、参勤交代を制度として定めた将軍は？', c:['徳川家光','徳川家康','豊臣秀吉','織田信長'], a:0, m:'徳川家光。'},
+  {type:'4', q:'江戸幕府が倒れ、明治の新しい政治が始まったことを何という？', c:['明治維新','大化の改新','文明開化','大政奉還'], a:0, m:'明治維新。'},
+  {type:'4', q:'日本国憲法の三原則は「国民主権」「平和主義」と、あと一つは？', c:['基本的人権の尊重','三権分立','参勤交代','文明開化'], a:0, m:'基本的人権の尊重。'},
+  {type:'4', q:'国の力を「立法・行政・司法」の三つに分けるしくみを何という？', c:['三権分立','国民主権','地方自治','参勤交代'], a:0, m:'三権分立。'},
+  {type:'4', q:'法律をつくる「立法」を担当するのはどこ？', c:['国会','内閣','裁判所','市役所'], a:0, m:'国会が立法を担当。'},
+  {type:'4', q:'政治を実際に行う「行政」を担当するのはどこ？', c:['内閣','国会','裁判所','学校'], a:0, m:'内閣が行政を担当。'},
+  {type:'4', q:'争いを法律にもとづいて裁く「司法」を担当するのはどこ？', c:['裁判所','国会','内閣','警察'], a:0, m:'裁判所が司法を担当。'},
+  {type:'4', q:'国民が代表者を投票で選ぶことを何という？', c:['選挙','裁判','署名','防災'], a:0, m:'選挙。'},
+  {type:'4', q:'日本国憲法が施行された年は？', c:['1947年','1945年','1889年','1868年'], a:0, m:'1947年5月3日に施行。'},
+  {type:'4', q:'戦争をしないと定めた、日本国憲法第9条に関わる原則は？', c:['平和主義','国民主権','基本的人権の尊重','三権分立'], a:0, m:'平和主義。'},
+  {type:'4', q:'世界の平和を守るためにつくられた国際組織を何という？', c:['国際連合（国連）','日本国憲法','内閣','地方議会'], a:0, m:'国際連合（国連）。'},
+  {type:'4', q:'世界の子どもたちを助ける活動をする、国連の機関は？', c:['ユニセフ','国会','裁判所','気象庁'], a:0, m:'ユニセフ（UNICEF）。'},
+  {type:'4', q:'2030年までに世界で達成しようとする「持続可能な開発目標」の略称は？', c:['SDGs','GDP','EEZ','3R'], a:0, m:'SDGs。'},
+  {type:'4', q:'日本国憲法で、政治を最終的に決める力は誰にあるとされる？', c:['国民','天皇','内閣','裁判官'], a:0, m:'国民主権。力は国民にある。'},
+  {type:'ox', q:'日本で最初の内閣総理大臣は徳川家康である。', a:false, m:'伊藤博文です。'},
+  {type:'ox', q:'法律をつくる仕事は、内閣が行う。', a:false, m:'法律をつくるのは国会です。'},
+  {type:'ox', q:'日本国憲法の三原則は、国民主権・基本的人権の尊重・平和主義である。', a:true, m:'その通りです。'},
+  ],
+  zatsu:[
+  {type:'4', q:'太陽系の惑星は、全部でいくつ？', c:['8つ','9つ','7つ','10'], a:0, m:'太陽系の惑星は8つ。'},
+  {type:'4', q:'太陽系でいちばん大きい惑星は？', c:['木星','地球','火星','金星'], a:0, m:'いちばん大きいのは木星。'},
+  {type:'4', q:'地球が1日に1回転することを何という？', c:['自転','公転','満ち欠け','日食'], a:0, m:'自転。'},
+  {type:'4', q:'地球が太陽のまわりを1年かけて1周することを何という？', c:['公転','自転','反射','蒸散'], a:0, m:'公転。'},
+  {type:'4', q:'音が空気中を伝わる速さは、およそどれくらい？', c:['秒速約340m','秒速約34m','秒速約3400m','光と同じ'], a:0, m:'音速は秒速約340m。'},
+  {type:'4', q:'人の体をおおっている、いちばん大きな器官は？', c:['ひふ（皮ふ）','心臓','かん臓','肺'], a:0, m:'体をおおうひふが最大の器官。'},
+  {type:'4', q:'血液の中で、酸素を全身に運ぶはたらきをするのは？', c:['赤血球','白血球','血小板','血しょう'], a:0, m:'赤血球が酸素を運ぶ。'},
+  {type:'4', q:'血液の中で、ウイルスや細きんとたたかうのは？', c:['白血球','赤血球','血小板','水'], a:0, m:'白血球が体を守る。'},
+  {type:'4', q:'けがをしたとき、血を固めて止めるはたらきをするのは？', c:['血小板','赤血球','白血球','だ液'], a:0, m:'血小板。'},
+  {type:'4', q:'水（H₂O）は、水素と何からできている？', c:['酸素','ちっ素','炭素','水素だけ'], a:0, m:'水は水素と酸素の化合物。'},
+  {type:'4', q:'食塩の主な成分は「塩化( )」。( )は？', c:['ナトリウム','カルシウム','カリウム','酸素'], a:0, m:'食塩は塩化ナトリウム。'},
+  {type:'4', q:'鉄が空気中の酸素と結びついてできるものは？', c:['さび','氷','あわ','光'], a:0, m:'鉄は酸素と結びついてさびる。'},
+  {type:'4', q:'氷は、水の固体・液体・気体のうちどの状態？', c:['固体','液体','気体','プラズマ'], a:0, m:'氷は固体。'},
+  {type:'4', q:'1日は24時間。では1日は何分？', c:['1440分','1200分','2400分','720分'], a:0, m:'24×60＝1440分。'},
+  {type:'4', q:'1光年とは、どんな長さ（きょり）のこと？', c:['光が1年間に進む距離','地球1周','光が1秒で進む距離','音が1年で進む距離'], a:0, m:'光が1年で進むきょり。'},
+  {type:'4', q:'地球の表面で、陸と海はどちらが広い？', c:['海','陸','同じ','わからない'], a:0, m:'海が約7割を占める。'},
+  {type:'4', q:'世界でいちばん高い山は？', c:['エベレスト','富士山','キリマンジャロ','モンブラン'], a:0, m:'エベレスト（約8849m）。'},
+  {type:'4', q:'日本でいちばん大きい湖は？', c:['びわ湖','十和田湖','浜名湖','サロマ湖'], a:0, m:'びわ湖（滋賀県）。'},
+  {type:'4', q:'チョウが成虫になる前の、動かない時期のすがたを何という？', c:['さなぎ','よう虫','たまご','成虫'], a:0, m:'チョウはさなぎを経て成虫になる。'},
+  {type:'4', q:'でんぷんにヨウ素液をつけると、何色になる？', c:['青むらさき色','赤色','緑色','黄色'], a:0, m:'でんぷんは青むらさき色になる。'},
+  {type:'4', q:'かみなりの正体は何？', c:['電気（放電）','水','風','光だけ'], a:0, m:'かみなりは大きな電気（放電）。'},
+  {type:'4', q:'方位じしんのN極が指す方角は？', c:['北','南','東','西'], a:0, m:'N極は北を指す。'},
+  {type:'4', q:'月の表面にある、たくさんの丸いくぼみを何という？', c:['クレーター','火口','たい積','地層'], a:0, m:'クレーター。'},
+  {type:'4', q:'太陽のように、自分で光を出す星を何という？', c:['こう星','惑星','えい星','流れ星'], a:0, m:'自分で光る星はこう星。'},
+  {type:'4', q:'惑星のまわりを回る、月のような星を何という？', c:['えい星（衛星）','こう星','すい星','流れ星'], a:0, m:'月は地球のえい星。'},
+  {type:'4', q:'地球にいちばん近い、太陽のとなりにある恒星は？', c:['太陽','北極星','シリウス','ベガ'], a:0, m:'地球に最も近い恒星は太陽。'},
+  {type:'4', q:'海の水がしょっぱいのは、主に何がとけているから？', c:['塩（塩分）','さとう','酸素','どろ'], a:0, m:'海水には塩分がとけている。'},
+  {type:'4', q:'植物が光合成でつくる養分は？', c:['でんぷん','たんぱく質','しぼう','ビタミン'], a:0, m:'光合成ででんぷんをつくる。'},
+  {type:'ox', q:'太陽系の惑星は全部で8つである。', a:true, m:'その通りです。'},
+  {type:'ox', q:'音は、光と同じ速さで伝わる。', a:false, m:'音は光よりずっとおそく伝わります。'},
+  {type:'ox', q:'水は、水素と酸素からできている。', a:true, m:'その通りです。'},
+  ],
+};
+let currentGenre=null,questions=[],qIndex=0,score=0,correctCount=0,wrongCount=0;
+let timeLeft=120,timer=null,answered=false,wrongAnswers=[],playerName='';
+let currentRankingGenre=null;
+let curChoices=[],curCorrectIdx=-1;
+let typingTimeout=null,displayedText='',answerPhase=false;
+const TYPING_SPEED=90; // 問題文の表示スピード（1文字あたりミリ秒。大きいほど遅い）
+function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function stripHtml(s){return String(s).replace(/<[^>]*>/g,'');}
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+let toastTimer=null;
+function showToast(msg,type='',d=4500){const t=document.getElementById('toast');t.textContent=msg;t.className='show'+(type?' '+type:'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>hideToast(),d);}
+function hideToast(){clearTimeout(toastTimer);const t=document.getElementById('toast');if(t)t.className='';}
+function buildGenreCards(){
+  const grid=document.getElementById('genres-grid');
+  grid.innerHTML=GENRES.map(g=>`<div class="genre-card" onclick="selectGenre('${g.id}')"><div class="genre-accent" style="background:${g.color};"></div><span class="genre-icon">${g.icon}</span><div class="genre-name">${g.name}</div><div class="genre-desc">${g.desc}</div><div class="genre-count">全${DB[g.id].length}問 ／ 10問ランダム出題</div><span class="genre-start">▶ START</span></div>`).join('');
+}
+function selectGenre(id){
+  currentGenre=GENRES.find(g=>g.id===id);
+  document.getElementById('intro-icon').textContent=currentGenre.icon;
+  document.getElementById('intro-name').textContent=currentGenre.name;
+  document.getElementById('intro-desc').textContent=currentGenre.desc;
+  if(window.TomyStamp){const saved=TomyStamp.getPlayer();const inp=document.getElementById('name-input');if(saved&&!inp.value)inp.value=saved;}
+  showScreen('screen-intro');
+}
+function startGame(){
+  playerName=document.getElementById('name-input').value.trim()||'ゲスト';
+  if(window.TomyStamp&&playerName!=='ゲスト')TomyStamp.setPlayer(playerName);
+  questions=shuffle(DB[currentGenre.id]).slice(0,10);
+  qIndex=0;score=0;correctCount=0;wrongCount=0;wrongAnswers=[];
+  showScreen('screen-quiz');showQuestion();startTimer();
+}
+function retryGame(){showScreen('screen-intro');}
+function startTimer(){clearInterval(timer);timeLeft=120;updateTimerDisplay();timer=setInterval(()=>{timeLeft--;updateTimerDisplay();if(timeLeft<=0){clearInterval(timer);endGame();}},1000);}
+function updateTimerDisplay(){const el=document.getElementById('quiz-timer');el.textContent=timeLeft;el.className='quiz-timer'+(timeLeft<=10?' danger':'');}
+function showQuestion(){
+  const q=questions[qIndex];answered=false;answerPhase=false;
+  document.getElementById('quiz-qnum').textContent=`Q${qIndex+1} / 10`;
+  document.getElementById('quiz-progress-fill').style.width=`${(qIndex/10)*100}%`;
+  document.getElementById('quiz-score').textContent=`${score} 点`;
+  document.getElementById('result-overlay').classList.remove('show');
+
+  const badge=document.getElementById('quiz-type-badge');
+  if(q.type==='4'){badge.textContent='4択';badge.className='quiz-type-badge type-4';}
+  else{badge.textContent='○×';badge.className='quiz-type-badge type-ox';}
+
+  // 選択肢は隠す・バザーボタンを出す
+  const choices=document.getElementById('quiz-choices');
+  choices.style.display='none';choices.innerHTML='';choices.className=(q.type==='4'?'choices':'');
+  const buzzer=document.getElementById('buzzer-btn');
+  buzzer.style.display='block';buzzer.disabled=false;
+
+  // 問題文タイプライター開始
+  const el=document.getElementById('quiz-q');
+  el.style.transition='none';el.style.visibility='visible';el.style.opacity='1';
+  typeQuestion(q.q,el);
+}
+
+// タイプライター表示（問題文はHTMLを含むため、表示中はプレーンテキストを流し、完了時にスタイル付きで表示）
+function typeQuestion(html,el){
+  if(typingTimeout)clearTimeout(typingTimeout);
+  const plain=stripHtml(html);
+  displayedText='';let i=0;
+  (function next(){
+    if(i<plain.length){
+      displayedText+=plain[i++];
+      el.innerHTML=escapeHtml(displayedText)+'<span class="cursor-blink"></span>';
+      typingTimeout=setTimeout(next,TYPING_SPEED);
+    }else{
+      el.innerHTML=html;
+    }
+  })();
+}
+
+// 「回答する！」押下 → タイプライター停止 → 問題文フェードアウト → 選択肢表示
+function onBuzzer(){
+  if(answerPhase)return;answerPhase=true;
+  if(typingTimeout)clearTimeout(typingTimeout);
+  const el=document.getElementById('quiz-q');
+  el.style.transition='opacity 0.2s ease';
+  el.style.opacity='0';el.style.visibility='hidden';
+  document.getElementById('buzzer-btn').style.display='none';
+  renderChoices(questions[qIndex]);
+}
+
+function renderChoices(q){
+  const wrap=document.getElementById('quiz-choices');
+  wrap.style.display='block';
+  if(q.type==='4'){
+    wrap.className='choices';
+    // 表示時に選択肢の順番をシャッフルして正解位置の偏りを防ぐ
+    const pairs=q.c.map((text,i)=>({text,correct:i===q.a}));
+    curChoices=shuffle(pairs);
+    curCorrectIdx=curChoices.findIndex(p=>p.correct);
+    const lb=['A','B','C','D'];
+    wrap.innerHTML=curChoices.map((p,i)=>`<button class="choice-btn" onclick="answer4(${i})"><span class="choice-label">${lb[i]}</span>${escapeHtml(p.text)}</button>`).join('');
+  }else{
+    wrap.className='';
+    wrap.innerHTML=`<div class="ox-choices"><button class="ox-btn" onclick="answerOX(true)">⭕<span>正しい</span></button><button class="ox-btn" onclick="answerOX(false)">❌<span>まちがい</span></button></div>`;
+  }
+}
+
+// 選択後：問題文を全文（スタイル付きHTML）でフェードインして再表示
+function revealQuestion(html){
+  const el=document.getElementById('quiz-q');
+  el.innerHTML=html;
+  el.style.transition='opacity 0.3s ease';
+  el.style.visibility='visible';
+  el.style.opacity='1';
+}
+function answer4(idx){
+  if(answered)return;answered=true;
+  const q=questions[qIndex];
+  const btns=document.querySelectorAll('.choice-btn');
+  btns.forEach(b=>b.disabled=true);
+  btns[curCorrectIdx].classList.add('correct');
+  if(idx!==curCorrectIdx)btns[idx].classList.add('wrong');
+  revealQuestion(q.q);
+  const isCorrect=idx===curCorrectIdx;
+  const correctAns=curChoices[curCorrectIdx].text;
+  const userAns=curChoices[idx].text;
+  setTimeout(()=>showResult(isCorrect,correctAns,userAns,q.q,q.m),600);
+}
+function answerOX(val){
+  if(answered)return;answered=true;
+  const q=questions[qIndex];
+  const btns=document.querySelectorAll('.ox-btn');
+  btns.forEach(b=>b.disabled=true);
+  btns[q.a?0:1].classList.add('correct');
+  if(val!==q.a)btns[val?0:1].classList.add('wrong');
+  revealQuestion(q.q);
+  const userAns=val?'○（正しい）':'×（まちがい）';
+  setTimeout(()=>showResult(val===q.a,q.a?'○（正しい）':'×（まちがい）',userAns,q.q,q.m),600);
+}
+function showResult(isCorrect,correctAns,userAns,qHtml,mean){
+  if(isCorrect){score+=10;correctCount++;timeLeft=Math.min(timeLeft+5,999);}
+  else{wrongCount++;timeLeft=Math.max(timeLeft-5,0);wrongAnswers.push({q:qHtml,a:correctAns,m:mean||''});}
+  updateTimerDisplay();
+  document.getElementById('quiz-score').textContent=`${score} 点`;
+  const box=document.getElementById('result-box-ov');
+  box.className='result-box-ov '+(isCorrect?'correct':'incorrect');
+  document.getElementById('result-emoji').textContent=isCorrect?'✅':'❌';
+  document.getElementById('result-label-ov').textContent=isCorrect?'正解！':'ざんねん…';
+  document.getElementById('result-ov-q').innerHTML=qHtml;
+  document.getElementById('result-ov-a').textContent=correctAns;
+  if(isCorrect){
+    document.getElementById('result-ov-fb').innerHTML='<span class="hl plus">+10点</span>　<span class="hl plus">のこり時間 +5秒！</span>';
+    showToast('✅ 正解！ +10点 +5秒','ok');
+  }else{
+    document.getElementById('result-ov-fb').innerHTML=`きみの答え：「${escapeHtml(userAns)}」　<span class="hl minus">（−5秒）</span>`;
+    showToast('❌ ざんねん −5秒','ng');
+  }
+  document.getElementById('result-ov-mean').innerHTML=mean?('💡 '+escapeHtml(mean)):'';
+  document.getElementById('result-overlay').classList.add('show');
+}
+function nextQuestion(){document.getElementById('result-overlay').classList.remove('show');hideToast();qIndex++;if(qIndex>=10){clearInterval(timer);endGame();}else{showQuestion();}}
+function endGame(){
+  clearInterval(timer);
+  if(typingTimeout)clearTimeout(typingTimeout);
+  document.getElementById('result-overlay').classList.remove('show');
+  const bonus=Math.max(timeLeft,0),total=score+bonus;
+  const medal=correctCount>=9?'🥇':correctCount>=7?'🥈':correctCount>=5?'🥉':'🌱';
+  document.getElementById('result-genre').textContent=currentGenre.icon+' '+currentGenre.name;
+  document.getElementById('result-score').textContent=total;
+  document.getElementById('result-medal').textContent=medal;
+  document.getElementById('result-correct').textContent=correctCount;
+  document.getElementById('result-wrong').textContent=wrongCount;
+  document.getElementById('result-bonus').textContent='+'+bonus;
+  const ws=document.getElementById('wrong-section');
+  if(wrongAnswers.length>0){ws.innerHTML=`<div class="wrong-label">📝 まちがえた問題（${wrongAnswers.length}問）— ここでしっかり覚えよう！</div>`+wrongAnswers.map((w,i)=>`<div class="wrong-item"><div class="wrong-item-num">問${i+1}</div><div class="wrong-item-q">${w.q}</div><div class="wrong-item-ans"><span class="wrong-item-ans-label">正解</span><span class="wrong-item-ans-text">${w.a}</span></div>${w.m?`<div class="wrong-item-mean">💡 ${w.m}</div>`:''}</div>`).join('');}
+  else{ws.innerHTML='<div style="text-align:center;padding:24px;font-family:\'Zen Maru Gothic\',sans-serif;font-weight:900;font-size:15px;color:var(--green);">🎉 全問正解！おみごと！</div>';}
+  saveRanking(currentGenre.id,playerName,total,correctCount);
+  if(window.TomyStamp&&playerName!=='ゲスト'){TomyStamp.send('g6-gakushu-quiz',currentGenre.name,correctCount).then(r=>{if(r.ok)showToast('⭐ スタンプ獲得！ランキングに反映されます');});}
+  showScreen('screen-result');
+}
+const LS_KEY='g6_gakushu_quiz_ranking';
+function saveRanking(gId,name,sc,correct){const data=JSON.parse(localStorage.getItem(LS_KEY)||'{}');if(!data[gId])data[gId]=[];data[gId].push({name,score:sc,correct,date:new Date().toLocaleDateString('ja-JP')});data[gId].sort((a,b)=>b.score-a.score);data[gId]=data[gId].slice(0,20);localStorage.setItem(LS_KEY,JSON.stringify(data));}
+function showRanking(){const tabs=document.getElementById('ranking-tabs');tabs.innerHTML=GENRES.map(g=>`<button class="ranking-tab" onclick="switchRankingTab('${g.id}',this)">${g.icon} ${g.name}</button>`).join('');showScreen('screen-ranking');switchRankingTab(GENRES[0].id,tabs.querySelector('.ranking-tab'));}
+function switchRankingTab(id,btn){document.querySelectorAll('.ranking-tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');currentRankingGenre=id;renderRanking(id);}
+function renderRanking(id){const data=JSON.parse(localStorage.getItem(LS_KEY)||'{}');const rows=data[id]||[];const list=document.getElementById('ranking-list');if(!rows.length){list.innerHTML='<div class="ranking-empty">まだ記録がありません。さいしょの記録をつくろう！</div>';return;}list.innerHTML=rows.map((r,i)=>{const pos=i+1,pc=pos===1?'gold':pos===2?'silver':pos===3?'bronze':'';const rc=pos===1?'top1':pos===2?'top2':pos===3?'top3':'';return `<div class="ranking-row ${rc}"><span class="ranking-pos ${pc}">${pos}</span><span class="ranking-name">${escapeHtml(r.name)}</span><span style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text3);">${r.correct}/10</span><span class="ranking-score">${r.score}</span><span class="ranking-date">${r.date}</span></div>`;}).join('');}
+function deleteRanking(){if(!currentRankingGenre)return;if(!confirm(`「${GENRES.find(g=>g.id===currentRankingGenre)?.name}」の記録を消しますか？`))return;const data=JSON.parse(localStorage.getItem(LS_KEY)||'{}');delete data[currentRankingGenre];localStorage.setItem(LS_KEY,JSON.stringify(data));renderRanking(currentRankingGenre);}
+buildGenreCards();
+</script>
+</body>
+</html>
